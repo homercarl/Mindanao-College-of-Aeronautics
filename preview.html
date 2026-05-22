@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindanao College of Aeronautics Inc.</title>
+    <!-- Importing Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #001f3f;
+            --secondary: #0056b3;
+            --accent: #f8f9fa;
+            --sidebar-width: 160px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body { 
+            font-family: 'Segoe UI', system-ui, sans-serif; 
+            margin: 0; 
+            color: var(--primary); 
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Sidebar */
+        #sidebar { 
+            width: var(--sidebar-width);
+            background: var(--primary);
+            position: fixed;
+            height: 100vh;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+        }
+
+        #sidebar.hidden { transform: translateX(-100%); }
+
+        .nav-link { 
+            display: block;
+            color: #b0c4de; 
+            text-decoration: none; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 20px 15px;
+            font-size: 0.8rem;
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+        }
+        
+        .nav-link:hover { color: white; background: rgba(255,255,255,0.05); }
+        
+        .nav-link.active { color: white; background: rgba(255,255,255,0.1); }
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #ffffff;
+        }
+
+        /* Content Area */
+        main {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        main.full { margin-left: 0; }
+
+        /* Sidebar Button */
+        #toggle-btn {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 8px;
+            cursor: pointer;
+            z-index: 1100;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            width: 45px;
+            height: 45px;
+        }
+
+        #toggle-btn:hover { background: var(--primary); color: white; }
+        #toggle-btn.shifted { left: 175px; }
+
+        header { 
+            background: var(--primary); 
+            color: white; 
+            padding: 4rem 2rem; 
+            text-align: center; 
+        }
+
+        .page { padding: 40px; max-width: 800px; margin: auto; display: none; }
+        .page.active { display: block; animation: fadeIn 0.3s ease-in; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h2 { border-bottom: 3px solid var(--primary); padding-bottom: 10px; margin-top: 30px; }
+        
+        .card { border: 1px solid #ddd; padding: 25px; margin-bottom: 20px; border-radius: 8px; background: var(--accent); }
+        
+        input, select { 
+            width: 100%; 
+            padding: 12px; 
+            margin: 10px 0; 
+            border: 1px solid #ccc; 
+            border-radius: 4px;
+        }
+        
+        button { 
+            background: var(--secondary); 
+            color: white; 
+            border: none; 
+            padding: 14px; 
+            width: 100%; 
+            font-weight: bold; 
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover { background: var(--primary); }
+
+        /* Directory Styling */
+        .dir-grid { display: grid; gap: 15px; }
+        .dir-card { display: flex; align-items: center; gap: 15px; padding: 15px; border-bottom: 1px solid #eee; }
+        .dir-icon { background: var(--accent); padding: 10px; border-radius: 50%; color: var(--secondary); }
+        .dir-info h4 { margin: 0; color: var(--primary); }
+        .dir-info p { margin: 2px 0 0 0; font-size: 0.9rem; color: #666; }
+        .instructor-group { margin-top: 15px; }
+        .instructor-item { padding: 8px 0; border-bottom: 1px solid #eee; font-size: 0.9rem; font-weight: 500; }
+
+        /* Footer */
+        footer {
+            margin-left: var(--sidebar-width);
+            background: #001f3f;
+            color: #b0c4de;
+            padding: 40px 25px 20px 25px;
+            font-size: 0.9rem;
+            border-top: 4px solid var(--secondary);
+            transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        footer.full { margin-left: 0; }
+        
+        .footer-content { display: flex; gap: 40px; flex-wrap: wrap; justify-content: center; text-align: center; }
+        .footer-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .footer-item i { color: #ffffff; }
+        .footer-copyright { border-top: 1px solid #1a3a5f; width: 100%; text-align: center; padding-top: 20px; font-size: 0.8rem; color: #667e96; }
+    </style>
+</head>
+<body>
+
+<button id="toggle-btn" onclick="toggleSidebar()">
+    <i data-lucide="menu"></i>
+</button>
+
+<nav id="sidebar" class="hidden">
+    <div style="padding-top: 70px;">
+        <a class="nav-link active" id="link-home" onclick="showPage('home', 'link-home')">Home</a>
+        <a class="nav-link" id="link-admissions" onclick="showPage('admissions', 'link-admissions')">Admissions</a>
+        <a class="nav-link" id="link-portal" onclick="showPage('portal', 'link-portal')">Portal</a>
+        <a class="nav-link" id="link-directory" onclick="showPage('directory', 'link-directory')">Directory</a>
+    </div>
+</nav>
+
+<main id="main" class="full">
+    <header>
+        <h1>MINDANAO COLLEGE OF AERONAUTICS INC.</h1>
+        <p><em>"Motus Mens Manus"</em></p>
+    </header>
+
+    <div id="home" class="page active">
+        <h2>ABOUT MCA</h2>
+        <p>The Mindanao College of Aeronautics Inc. (MCA) is dedicated to producing world-class aviation professionals. Located in the heart of Dipolog City, we provide rigorous technical training grounded in industry standards and hands-on experience.</p>
+        
+        <h2>VISION</h2>
+        <p>To be the leading aviation technical institution in the region, fostering innovation, safety, and excellence in aircraft maintenance technology.</p>
+        
+        <h2>ACADEMIC PROGRAMS</h2>
+        <div class="card">
+            <h3>Aviation Maintenance Technology (AMT)</h3>
+            <p>Our flagship 2-year program prepares students for careers in aircraft maintenance, repair, and overhaul (MRO). The curriculum covers airframe, powerplant, and essential aviation safety protocols.</p>
+        </div>
+        <div class="card">
+            <h3>Aviation Electronics Technology (Avionics)</h3>
+            <p>A specialized program focusing on navigation, communication, and complex electrical systems in modern aircraft. <em>(Program launching 2027)</em>.</p>
+        </div>
+    </div>
+
+    <div id="admissions" class="page">
+        <h2>ADMISSIONS PROCESS</h2>
+        <p>We are now accepting applicants for the upcoming academic year. Join our growing community of aviation professionals.</p>
+        
+        <div class="card">
+            <h3>Requirements</h3>
+            <ul>
+                <li>Form 138 (Report Card)</li>
+                <li>Certificate of Good Moral Character</li>
+                <li>PSA Birth Certificate</li>
+                <li>2x2 ID Pictures (4 copies)</li>
+            </ul>
+        </div>
+
+        <h3>Apply Online</h3>
+        <form class="card" onsubmit="event.preventDefault(); alert('Application Submitted! Our registrar will contact you shortly.');">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <select required>
+                <option value="" disabled selected>Select Program</option>
+                <option>Aviation Maintenance Technology</option>
+                <option>Aviation Electronics Technology</option>
+            </select>
+            <button type="submit">Submit Inquiry</button>
+        </form>
+    </div>
+
+    <div id="portal" class="page">
+        <h2>STUDENT PORTAL</h2>
+        <p>Log in to access your grades, schedule, and internal announcements.</p>
+        <form class="card" onsubmit="event.preventDefault(); alert('Login Successful');">
+            <input type="text" placeholder="Student ID" required>
+            <input type="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+    <div id="directory" class="page">
+        <h2>DIRECTORY</h2>
+        <div class="card">
+            <h3>Administrative</h3>
+            <div class="dir-grid">
+                <div class="dir-card"><div class="dir-icon"><i data-lucide="shield-check"></i></div><div class="dir-info"><h4>Luz A. Martinez</h4><p>Accountable Manager</p></div></div>
+                <div class="dir-card"><div class="dir-icon"><i data-lucide="clipboard-list"></i></div><div class="dir-info"><h4>Minette Coleen G. Pastoril</h4><p>Registrar</p></div></div>
+                <div class="dir-card"><div class="dir-icon"><i data-lucide="users"></i></div><div class="dir-info"><h4>Angelica A. Villarin</h4><p>Human Resource</p></div></div>
+                <div class="dir-card"><div class="dir-icon"><i data-lucide="heart-handshake"></i></div><div class="dir-info"><h4>Angelica A. Villarin</h4><p>Guidance Counselor</p></div></div>
+            </div>
+            
+            <h3>Training Department</h3>
+            <div class="dir-grid">
+                <div class="dir-card"><div class="dir-icon"><i data-lucide="graduation-cap"></i></div><div class="dir-info"><h4>Alan M. Martinez</h4><p>Head of Training</p></div></div>
+                <div class="dir-card"><div class="dir-icon"><i data-lucide="check-circle"></i></div><div class="dir-info"><h4>Oliver A. Velasco</h4><p>Quality Safety Manager</p></div></div>
+            </div>
+            <div class="instructor-group">
+                <h4>Technical Instructors</h4>
+                <div class="instructor-item">Bernard Y. Larot</div>
+                <div class="instructor-item">James Jacob Pancho</div>
+                <div class="instructor-item">Nathan Jithru R. Sorronda</div>
+                <div class="instructor-item">Mark Angelou A. Bilas</div>
+                <div class="instructor-item">Julius C. Cañizar</div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer id="footer" class="full">
+    <div class="footer-content">
+        <div class="footer-item">
+            <i data-lucide="phone"></i>
+            <span>(0995) 589 0260</span>
+        </div>
+        <div class="footer-item">
+            <i data-lucide="map-pin"></i>
+            <span>Bolicon, Turno, Dipolog City</span>
+        </div>
+        <div class="footer-item">
+            <i data-lucide="mail"></i>
+            <span>info@mca-aviation.edu.ph</span>
+        </div>
+    </div>
+    <div class="footer-copyright">
+        &copy; 2026 Mindanao College of Aeronautics Incorporated. All rights reserved.
+    </div>
+</footer>
+
+<script>
+    lucide.createIcons();
+
+    function showPage(pageId, linkId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        document.getElementById(linkId).classList.add('active');
+        
+        const sidebar = document.getElementById('sidebar');
+        if (!sidebar.classList.contains('hidden')) {
+            toggleSidebar();
+        }
+    }
+
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const main = document.getElementById('main');
+        const footer = document.getElementById('footer');
+        const btn = document.getElementById('toggle-btn');
+        
+        sidebar.classList.toggle('hidden');
+        main.classList.toggle('full');
+        footer.classList.toggle('full');
+        btn.classList.toggle('shifted');
+        
+        btn.innerHTML = sidebar.classList.contains('hidden') ? '<i data-lucide="menu"></i>' : '<i data-lucide="x"></i>';
+        lucide.createIcons();
+    }
+</script>
+
+</body>
+</html>
